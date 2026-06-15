@@ -1,0 +1,16 @@
+@import "tailwindcss";
+
+/* Letra más grande para niños */
+.texto-cuento {
+    font-size: 1.25rem;
+    line-height: 2rem;
+}
+
+.instrucciones-destacadas {
+    font-size: 1.1rem;
+    font-weight: 600;
+    background: linear-gradient(135deg, #fef3c7, #fde68a);
+    border: 2px solid #f59e0b;
+    border-radius: 12px;
+    padding: 16px;
+}
