@@ -28,13 +28,11 @@ function App() {
   const [studentName, setStudentName] = useState('Explorador');
   const { startLevelTimer, stopLevelTimer } = useTracking();
 
-  // Iniciar timer al cambiar de nivel
   useEffect(() => {
     startLevelTimer(currentLevel);
     return () => stopLevelTimer(currentLevel);
   }, [currentLevel]);
 
-  // Escuchar evento para cambiar de nivel
   useEffect(() => {
     const handleCambiarNivel = (event) => {
       setCurrentLevel(event.detail);
@@ -63,7 +61,6 @@ function App() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50">
       
-      {/* ============ INFOGRÁFIA INICIAL ============ */}
       {showInfografia && (
         <div className="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
           <div className="max-w-4xl w-full max-h-[90vh] overflow-y-auto rounded-2xl shadow-2xl">
@@ -75,14 +72,17 @@ function App() {
         </div>
       )}
 
-      {/* ============ HEADER ============ */}
       <header className="bg-white/95 backdrop-blur-sm shadow-lg sticky top-0 z-40 border-b-2 border-gray-100">
         <div className="max-w-7xl mx-auto px-4 py-3">
           <div className="flex items-center justify-between mb-3">
             <div className="flex items-center gap-3">
-              <span className="text-3xl">📚</span>
+              {/* ÍCONO MÁS BONITO */}
+              <span className="text-4xl">🏰📚</span>
               <div>
-                <h1 className="text-xl font-bold text-gray-800">Comprensión Lectora IA</h1>
+                {/* TÍTULO CAMBIADO */}
+                <h1 className="text-2xl font-bold bg-gradient-to-r from-purple-600 via-blue-600 to-teal-500 bg-clip-text text-transparent">
+                  Misión Narrativa
+                </h1>
                 <p className="text-sm text-gray-600">Zootopia • 4° Primaria • {studentName}</p>
               </div>
             </div>
@@ -92,7 +92,6 @@ function App() {
               <button 
                 onClick={() => setShowInfografia(true)}
                 className="text-sm bg-blue-100 text-blue-700 px-3 py-1.5 rounded-lg hover:bg-blue-200 transition-all font-medium"
-                title="Ver información del cuento"
               >
                 📖 Info
               </button>
@@ -103,7 +102,6 @@ function App() {
             </div>
           </div>
 
-          {/* Barra de navegación de niveles */}
           <div className="flex gap-1.5 overflow-x-auto pb-1">
             {LEVELS.map((level) => {
               const isCompleted = completedLevels.includes(level.nivel);
@@ -116,7 +114,7 @@ function App() {
                   onClick={() => goToLevel(level.nivel)}
                   disabled={isLocked}
                   className={`
-                    flex items-center gap-1.5 px-3 py-2 rounded-xl font-semibold transition-all whitespace-nowrap text-xs sm:text-sm
+                    flex items-center gap-1.5 px-3 py-2 rounded-xl font-semibold transition-all whitespace-nowrap text-sm
                     ${isCurrent 
                       ? `${level.bgColor} text-white shadow-lg scale-105` 
                       : isCompleted
@@ -129,9 +127,8 @@ function App() {
                   `}
                   title={isLocked ? 'Completa el nivel anterior para desbloquear' : level.nombre}
                 >
-                  <span className="text-base">{level.icono}</span>
+                  <span className="text-lg">{level.icono}</span>
                   <span className="hidden sm:inline">{level.nombre}</span>
-                  <span className="text-xs opacity-75">N.{level.nivel}</span>
                   {isCompleted && <span className="text-xs">✓</span>}
                   {isLocked && <span className="text-xs">🔒</span>}
                 </button>
@@ -139,7 +136,6 @@ function App() {
             })}
           </div>
 
-          {/* Barra de progreso */}
           <div className="mt-2 bg-gray-200 rounded-full h-1.5">
             <div 
               className="bg-gradient-to-r from-green-400 to-purple-500 h-1.5 rounded-full transition-all duration-500"
@@ -149,16 +145,13 @@ function App() {
         </div>
       </header>
 
-      {/* ============ CONTENIDO PRINCIPAL ============ */}
       <main className="max-w-7xl mx-auto px-4 py-6">
         {currentLevel === 1 && (
           <Nivel1Recordar onComplete={() => handleLevelComplete(1)} />
         )}
-        
         {currentLevel === 2 && (
           <Nivel2Comprender onComplete={() => handleLevelComplete(2)} />
         )}
-        
         {currentLevel === 3 && (
           <OrdenarImagenes 
             storyTitle={STORY_DATA.titulo}
@@ -166,40 +159,25 @@ function App() {
             onComplete={(correcto) => { if (correcto) handleLevelComplete(3); }}
           />
         )}
-
         {currentLevel === 4 && (
           <Nivel4Analizar onComplete={() => handleLevelComplete(4)} />
         )}
-
         {currentLevel === 5 && (
           <Nivel5Evaluar onComplete={() => handleLevelComplete(5)} />
         )}
-
         {currentLevel === 6 && (
           <Nivel6Crear onComplete={() => handleLevelComplete(6)} />
         )}
-
         {currentLevel > 6 && (
           <div className="bg-white rounded-2xl shadow-xl p-12 text-center">
             <span className="text-6xl block mb-4">🏆</span>
             <h2 className="text-2xl font-bold text-gray-800 mb-2">
               ¡Felicitaciones, {studentName}! 🎉
             </h2>
-            <p className="text-gray-600 text-lg">
-              Has completado todos los niveles de comprensión lectora.
-            </p>
-            <p className="text-gray-500 mt-2">
-              ¡Eres un experto en el Modelo ADDIE!
-            </p>
+            <p className="text-gray-600 text-lg">Has completado todos los niveles.</p>
             <div className="flex gap-3 justify-center mt-6">
-              <button
-                onClick={() => {
-                  setCompletedLevels([]);
-                  setCurrentLevel(1);
-                  setShowInfografia(true);
-                }}
-                className="px-6 py-3 bg-gradient-to-r from-purple-500 to-pink-500 text-white rounded-xl font-bold hover:shadow-lg transition-all"
-              >
+              <button onClick={() => { setCompletedLevels([]); setCurrentLevel(1); setShowInfografia(true); }}
+                className="px-6 py-3 bg-gradient-to-r from-purple-500 to-pink-500 text-white rounded-xl font-bold hover:shadow-lg transition-all">
                 🔄 Reiniciar todo
               </button>
               <DownloadPDF />
@@ -208,12 +186,10 @@ function App() {
         )}
       </main>
 
-      {/* ============ FOOTER ============ */}
       <footer className="text-center py-4 text-sm text-gray-400 border-t border-gray-100">
-        <p>Plataforma de Comprensión Lectora • Modelo ADDIE • 4° Primaria</p>
+        <p>Misión Narrativa • Modelo ADDIE • 4° Primaria</p>
       </footer>
 
-      {/* ============ GUÍA DOCENTE (botón flotante) ============ */}
       <GuiaDocente />
     </div>
   );

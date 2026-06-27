@@ -1,16 +1,61 @@
 @import "tailwindcss";
 
-/* Letra más grande para niños */
+/* Letra base más grande para niños (16-18px) */
+html {
+    font-size: 17px;
+}
+
+body {
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+/* Texto del cuento */
 .texto-cuento {
     font-size: 1.25rem;
     line-height: 2rem;
 }
 
+/* Instrucciones destacadas - COLORES MÁS DINÁMICOS */
 .instrucciones-destacadas {
+    font-size: 1.15rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #fff3cd, #ffe69c, #ffd700);
+    border: 3px solid #ff9800;
+    border-radius: 16px;
+    padding: 18px 20px;
+    color: #8b4513;
+    box-shadow: 0 4px 15px rgba(255, 152, 0, 0.2);
+    animation: pulse-border 2s infinite;
+}
+
+@keyframes pulse-border {
+
+    0%,
+    100% {
+        border-color: #ff9800;
+    }
+
+    50% {
+        border-color: #ff5722;
+    }
+}
+
+/* Texto de instrucciones más grande */
+.instruccion-texto {
     font-size: 1.1rem;
     font-weight: 600;
-    background: linear-gradient(135deg, #fef3c7, #fde68a);
-    border: 2px solid #f59e0b;
-    border-radius: 12px;
-    padding: 16px;
+    color: #e65100;
+}
+
+/* Botones más grandes */
+.btn-primario {
+    font-size: 1.1rem;
+    padding: 12px 24px;
+}
+
+/* Badges y etiquetas */
+.tag-personaje {
+    font-size: 0.95rem;
+    padding: 6px 14px;
 }

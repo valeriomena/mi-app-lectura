@@ -15,19 +15,15 @@ export function Nivel1Recordar({ onComplete }) {
 
   const handleWordClick = useCallback((wordData) => {
     setSelectedWords(prev => {
-      // Verificar si ya está seleccionado
       const exists = prev.some(w => w.uniqueId === wordData.uniqueId);
       if (exists) {
-        // Quitar de la lista
         return prev.filter(w => w.uniqueId !== wordData.uniqueId);
       } else {
-        // Agregar a la lista
         return [...prev, wordData];
       }
     });
   }, []);
 
-  // Obtener lista única de personajes seleccionados (sin duplicados por nombre)
   const getUniqueSelectedCharacters = () => {
     const seen = new Set();
     return selectedWords.filter(word => {
@@ -42,11 +38,8 @@ export function Nivel1Recordar({ onComplete }) {
 
   const verificarRespuestas = () => {
     const personajesEsperados = STORY_DATA.nivel1.personajes;
-    
-    // Obtener los displayNames únicos seleccionados
     const selectedNames = uniqueCharacters.map(w => w.displayName);
     
-    // Verificar que todos los personajes esperados estén seleccionados
     const personajesCorrectos = personajesEsperados.every(p => 
       selectedNames.some(s => s === p || s.includes(p) || p.includes(s))
     );
@@ -77,7 +70,7 @@ export function Nivel1Recordar({ onComplete }) {
           {/* Texto subrayable */}
           <div>
             <div className="flex items-center justify-between mb-3">
-              <h4 className="font-bold text-lg flex items-center gap-2">
+              <h4 className="font-bold text-xl flex items-center gap-2">
                 <span>📖</span> {STORY_DATA.titulo}
               </h4>
               <button
@@ -87,6 +80,17 @@ export function Nivel1Recordar({ onComplete }) {
                 💬 {showChat ? 'Ocultar Tutor' : 'Tutor IA'}
               </button>
             </div>
+
+            {/* NUEVA INSTRUCCIÓN PRINCIPAL */}
+            <div className="bg-yellow-100 rounded-xl p-4 mb-4 border-2 border-yellow-400 shadow-md instrucciones-destacadas">
+              <p className="font-bold text-yellow-800 text-xl flex items-center gap-2">
+                👀 ¡Lee el siguiente texto con atención!
+              </p>
+              <p className="text-yellow-700 text-base mt-1">
+                Después identifica los personajes, ubica dónde se desarrolla la historia e identifica cuándo ocurrió
+              </p>
+            </div>
+
             <HighlightableText
               text={STORY_DATA.contenido}
               highlights={CHARACTERS_TO_HIGHLIGHT}
@@ -94,40 +98,44 @@ export function Nivel1Recordar({ onComplete }) {
               selectedWords={selectedWords}
               mode="characters"
             />
-            <div className="mt-3 flex items-center gap-2 text-sm bg-blue-50 rounded-lg p-3 border border-blue-200">
-                <span className="text-2xl">👆</span>
-                <span className="font-bold text-blue-800">Instrucción:</span>
-                <span className="text-gray-700">
-                    Haz clic en las palabras que creas que son <span className="font-bold text-blue-600">personajes</span> de la historia.
-                    <span className="block text-xs text-gray-500 mt-1">¡Hay 6 personajes! Búscalos en el texto.</span>
+
+            {/* INSTRUCCIÓN DE PERSONAJES MEJORADA */}
+            <div className="mt-3 flex items-center gap-2 bg-blue-50 rounded-lg p-4 border-2 border-blue-300 shadow-sm">
+              <span className="text-3xl">👆</span>
+              <div>
+                <span className="font-bold text-blue-800 text-lg">Instrucción:</span>
+                <span className="text-gray-700 text-base">
+                  Haz clic en las palabras que creas que son <span className="font-bold text-blue-600">personajes</span> de la historia.
                 </span>
-                </div>
+                <span className="block text-sm text-gray-500 mt-1">¡Hay {STORY_DATA.nivel1.personajes.length} personajes! Búscalos en el texto.</span>
+              </div>
+            </div>
           </div>
 
           {/* Actividades */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             
             {/* 1. Personajes subrayados */}
-            <div className="bg-blue-50 rounded-xl p-4 border-2 border-blue-200">
-              <h5 className="font-bold text-blue-800 mb-3 flex items-center gap-2">
+            <div className="bg-blue-50 rounded-xl p-4 border-2 border-blue-200 shadow-md">
+              <h5 className="font-bold text-blue-800 text-lg mb-3 flex items-center gap-2">
                 <span>✏️</span> Personajes
-                <span className="text-xs bg-blue-200 text-blue-800 px-2 py-0.5 rounded-full">
-                  {uniqueCharacters.length}/6
+                <span className="text-sm bg-blue-200 text-blue-800 px-2 py-0.5 rounded-full">
+                  {uniqueCharacters.length}/{STORY_DATA.nivel1.personajes.length}
                 </span>
               </h5>
               <div className="flex flex-wrap gap-1.5 min-h-[60px]">
                 {uniqueCharacters.length === 0 ? (
-                  <p className="text-xs text-gray-400 italic">Subraya personajes en el texto amarillo...</p>
+                  <p className="text-sm text-gray-400 italic">Subraya personajes en el texto...</p>
                 ) : (
                   uniqueCharacters.map((char) => (
                     <span 
                       key={char.uniqueId} 
-                      className="bg-yellow-300 text-blue-900 px-2 py-1 rounded-full text-xs font-bold shadow-sm flex items-center gap-1"
+                      className="bg-yellow-300 text-blue-900 px-3 py-1.5 rounded-full text-sm font-bold shadow-sm flex items-center gap-1"
                     >
                       {char.displayName}
                       <button 
                         onClick={() => handleWordClick(char)}
-                        className="text-red-500 hover:text-red-700 font-bold ml-0.5"
+                        className="text-red-500 hover:text-red-700 font-bold ml-0.5 text-lg"
                         title="Quitar"
                       >
                         ×
@@ -137,18 +145,18 @@ export function Nivel1Recordar({ onComplete }) {
                 )}
               </div>
               {showResults && (
-                <p className={`mt-2 text-xs font-bold ${personajesCorrectos ? 'text-green-600' : 'text-red-600'}`}>
-                  {personajesCorrectos ? '✅ ¡Todos los personajes!' : `❌ Faltan ${6 - uniqueCharacters.length} personajes`}
+                <p className={`mt-2 text-sm font-bold ${personajesCorrectos ? 'text-green-600' : 'text-red-600'}`}>
+                  {personajesCorrectos ? '✅ ¡Todos los personajes!' : `❌ Faltan ${STORY_DATA.nivel1.personajes.length - uniqueCharacters.length} personajes`}
                 </p>
               )}
             </div>
 
-            {/* 2. Lugar */}
-            <div className="bg-green-50 rounded-xl p-4 border-2 border-green-200">
-              <h5 className="font-bold text-green-800 mb-2 flex items-center gap-2">
-                <span>📍</span> Lugar
+            {/* 2. Lugar - TÍTULO CAMBIADO */}
+            <div className="bg-green-50 rounded-xl p-4 border-2 border-green-200 shadow-md">
+              <h5 className="font-bold text-green-800 text-lg mb-3 flex items-center gap-2">
+                <span>📍</span> Ubica dónde se desarrolla la historia
               </h5>
-              <div className="space-y-1.5">
+              <div className="space-y-2">
                 {[
                   STORY_DATA.nivel1.lugar,
                   'La estación de policía de Zootopia',
@@ -158,10 +166,10 @@ export function Nivel1Recordar({ onComplete }) {
                   <button
                     key={place}
                     onClick={() => setSelectedPlace(place)}
-                    className={`w-full p-2 rounded-lg text-left text-xs transition-all ${
+                    className={`w-full p-3 rounded-lg text-left text-sm transition-all ${
                       selectedPlace === place
-                        ? 'bg-green-500 text-white shadow-md'
-                        : 'bg-white text-green-700 border border-green-200 hover:border-green-400'
+                        ? 'bg-green-500 text-white shadow-md font-bold'
+                        : 'bg-white text-green-700 border-2 border-green-200 hover:border-green-400'
                     }`}
                   >
                     {selectedPlace === place ? '✓ ' : '○ '}{place}
@@ -169,18 +177,18 @@ export function Nivel1Recordar({ onComplete }) {
                 ))}
               </div>
               {showResults && (
-                <p className={`mt-2 text-xs font-bold ${selectedPlace === STORY_DATA.nivel1.lugar ? 'text-green-600' : 'text-red-600'}`}>
+                <p className={`mt-2 text-sm font-bold ${selectedPlace === STORY_DATA.nivel1.lugar ? 'text-green-600' : 'text-red-600'}`}>
                   {selectedPlace === STORY_DATA.nivel1.lugar ? '✅ Correcto' : '❌ Incorrecto'}
                 </p>
               )}
             </div>
 
-            {/* 3. Tiempo */}
-            <div className="bg-purple-50 rounded-xl p-4 border-2 border-purple-200">
-              <h5 className="font-bold text-purple-800 mb-2 flex items-center gap-2">
-                <span>⏰</span> ¿Cuándo?
+            {/* 3. Tiempo - TÍTULO CAMBIADO */}
+            <div className="bg-purple-50 rounded-xl p-4 border-2 border-purple-200 shadow-md">
+              <h5 className="font-bold text-purple-800 text-lg mb-3 flex items-center gap-2">
+                <span>⏰</span> Identifica cuándo ocurrió la historia de Judy
               </h5>
-              <div className="space-y-1.5">
+              <div className="space-y-2">
                 {[
                   STORY_DATA.nivel1.tiempo,
                   'Cuando Judy era niña',
@@ -190,10 +198,10 @@ export function Nivel1Recordar({ onComplete }) {
                   <button
                     key={time}
                     onClick={() => setSelectedTime(time)}
-                    className={`w-full p-2 rounded-lg text-left text-xs transition-all ${
+                    className={`w-full p-3 rounded-lg text-left text-sm transition-all ${
                       selectedTime === time
-                        ? 'bg-purple-500 text-white shadow-md'
-                        : 'bg-white text-purple-700 border border-purple-200 hover:border-purple-400'
+                        ? 'bg-purple-500 text-white shadow-md font-bold'
+                        : 'bg-white text-purple-700 border-2 border-purple-200 hover:border-purple-400'
                     }`}
                   >
                     {selectedTime === time ? '✓ ' : '○ '}{time}
@@ -201,7 +209,7 @@ export function Nivel1Recordar({ onComplete }) {
                 ))}
               </div>
               {showResults && (
-                <p className={`mt-2 text-xs font-bold ${selectedTime === STORY_DATA.nivel1.tiempo ? 'text-green-600' : 'text-red-600'}`}>
+                <p className={`mt-2 text-sm font-bold ${selectedTime === STORY_DATA.nivel1.tiempo ? 'text-green-600' : 'text-red-600'}`}>
                   {selectedTime === STORY_DATA.nivel1.tiempo ? '✅ Correcto' : '❌ Incorrecto'}
                 </p>
               )}
@@ -214,17 +222,17 @@ export function Nivel1Recordar({ onComplete }) {
               <button
                 onClick={verificarRespuestas}
                 disabled={uniqueCharacters.length === 0}
-                className="px-8 py-3 bg-gradient-to-r from-blue-500 to-purple-500 text-white rounded-xl font-bold hover:shadow-lg transition-all text-lg disabled:opacity-50 disabled:cursor-not-allowed"
+                className="px-10 py-4 bg-gradient-to-r from-blue-500 to-purple-500 text-white rounded-xl font-bold hover:shadow-lg transition-all text-xl disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 🔍 Verificar respuestas
               </button>
             )}
             
             {showResults && !allCorrect && (
-              <div className="bg-red-50 rounded-xl p-4 mt-4 border border-red-200">
-                <p className="text-red-700 font-bold">⚠️ Revisa tus respuestas:</p>
-                <ul className="text-sm text-red-600 mt-2 list-disc list-inside">
-                  {!personajesCorrectos && <li>Faltan personajes por subrayar (6 en total)</li>}
+              <div className="bg-red-50 rounded-xl p-5 mt-4 border-2 border-red-200">
+                <p className="text-red-700 font-bold text-lg">⚠️ Revisa tus respuestas:</p>
+                <ul className="text-base text-red-600 mt-2 list-disc list-inside space-y-1">
+                  {!personajesCorrectos && <li>Faltan personajes por subrayar ({STORY_DATA.nivel1.personajes.length} en total)</li>}
                   {selectedPlace !== STORY_DATA.nivel1.lugar && <li>El lugar no es correcto</li>}
                   {selectedTime !== STORY_DATA.nivel1.tiempo && <li>El tiempo no es correcto</li>}
                 </ul>
@@ -232,11 +240,11 @@ export function Nivel1Recordar({ onComplete }) {
             )}
 
             {showResults && allCorrect && (
-              <div className="bg-green-100 rounded-xl p-6 animate-bounce mt-4">
-                <p className="text-2xl font-bold text-green-700">
+              <div className="bg-green-100 rounded-xl p-6 animate-bounce mt-4 border-2 border-green-300">
+                <p className="text-3xl font-bold text-green-700">
                   🎉 ¡Excelente! Nivel 1 completado
                 </p>
-                <p className="text-green-600 mt-2">Pasando al Nivel 2: Comprender...</p>
+                <p className="text-green-600 text-lg mt-2">Pasando al Nivel 2: Comprender...</p>
               </div>
             )}
           </div>
@@ -247,6 +255,7 @@ export function Nivel1Recordar({ onComplete }) {
           <AITutorChat 
             storyTitle={STORY_DATA.titulo}
             storyContent={STORY_DATA.contenido}
+            mode="recordar"
           />
         </div>
       </div>
